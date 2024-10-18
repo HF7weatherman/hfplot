@@ -2,15 +2,13 @@ import cmocean
 
 class variable:
     def __init__(self, sname, lname="FIXME", fname="FIXME", psd_name="FIXME",
-                 dims="3d", unit="FIXME", unit_zv="FIXME", cmap="FIXME",
-                 extend='both', level=(-1.0, 1.1, 0.1)):
+                 unit="FIXME", unit_zv="FIXME", cmap="FIXME", extend='both'):
 
         # -- basic properties
         self.sname = sname
         self.lname = lname
         self.fname = fname
         self.psd_name = psd_name
-        self.dims = dims
         self.unit = unit
         self.unit_zv = unit_zv
         self.cmap = cmap
@@ -224,76 +222,73 @@ out_var_3d = {
 
 out_var_2d = {
     'pr': variable(
-        sname="pr", lname="precipitation rate", dims="flx2d",
-        unit="$\mathrm{mm\,d^{-1}}$", unit_zv="$\mathrm{mm^{2}\,day^{-2}}$",
-        cmap="YlGnBu",
+        sname="pr", lname="precipitation rate", unit="$\mathrm{mm\,d^{-1}}$",
+        unit_zv="$\mathrm{mm^{2}\,day^{-2}}$", cmap="YlGnBu",
     ),
     'prw': variable(
-        sname="prw", lname="total column integrated water vapor", dims="atm2d",
+        sname="prw", lname="total column integrated water vapor",
         unit="$\mathrm{kg\,m^{-2}}$", unit_zv="$\mathrm{kg^{4}\,m^{-4}}$",
         cmap="inferno_r",
     ),
     'tas': variable(
-        sname="tas", lname="2m air temperature", dims="atm2d",
-        unit="$^{\circ}\,$C", unit_zv="$^{\circ}\,\mathrm{C}^{2}$",
-        cmap="RdYlBu_r",
+        sname="tas", lname="2m air temperature", unit="$^{\circ}\,$C",
+        unit_zv="$^{\circ}\,\mathrm{C}^{2}$", cmap="RdYlBu_r",
     ),
     'dew2': variable(
-        sname="dew2", lname="2m dewpoint", dims="atm2d", unit="$^{\circ}\,$C",
+        sname="dew2", lname="2m dewpoint", unit="$^{\circ}\,$C",
         unit_zv="$^{\circ}\,\mathrm{C}^{2}$", cmap="RdYlBu_r",
     ),
     'rh2': variable(
-        sname="rh2", lname="2m relative humidity", dims="atm2d", unit="%",
-        unit_zv="%$^{2}$", cmap="BuPu",
+        sname="rh2", lname="2m relative humidity", unit="%", unit_zv="%$^{2}$",
+        cmap="BuPu",
     ),
     'uas': variable(
-        sname="uas", lname="10m u-wind component", dims="atm2d",
-        unit="m$\,$s$^{-1}$", unit_zv="m$^{2}\,$s$^{-2}$", cmap="RdYlBu_r",
+        sname="uas", lname="10m u-wind component", unit="m$\,$s$^{-1}$",
+        unit_zv="m$^{2}\,$s$^{-2}$", cmap="RdYlBu_r",
     ),
     'vas': variable(
-        sname="vas", lname="10m v-wind component", dims="atm2d",
-        unit="m$\,$s$^{-1}$", unit_zv="m$^{2}\,$s$^{-2}$", cmap="RdYlBu_r",
+        sname="vas", lname="10m v-wind component", unit="m$\,$s$^{-1}$",
+        unit_zv="m$^{2}\,$s$^{-2}$", cmap="RdYlBu_r",
     ),
     'sfcwind': variable(
-        sname="sfcwind", lname="10m windspeed", dims="atm2d", unit="m$\,$s$^{-1}$",
+        sname="sfcwind", lname="10m windspeed", unit="m$\,$s$^{-1}$",
         unit_zv="m$^{2}\,$s$^{-2}$", cmap="BuPu",
     ),
     'psl': variable(
-        sname="psl", lname="pressure at sea level", dims="atm2d", unit="hPa",
+        sname="psl", lname="pressure at sea level", unit="hPa",
         unit_zv="hPa$^{2}$", cmap="RdGy_r",
     ),
     'clivi': variable(
-        sname="clivi", lname="total column integrated cloud ice", dims="atm2d",
+        sname="clivi", lname="total column integrated cloud ice",
         unit="g$\,$m$^{-2}$", unit_zv="g$^{2}\,$m$^{-4}$", cmap="BuPu",
     ),
     'cllvi': variable(
         sname="cllvi", lname="total column integrated cloud liquid water",
-        dims="atm2d", unit="g$\,$m$^{-2}$", unit_zv="g$^{2}\,$m$^{-4}$",
-        cmap="BuPu",
+        unit="g$\,$m$^{-2}$", unit_zv="g$^{2}\,$m$^{-4}$", cmap="BuPu",
     ),
     'clwvi': variable(
-        sname="clwvi", lname="total column integrated cloud water", dims="atm2d",
+        sname="clwvi", lname="total column integrated cloud water",
         unit="g$\,$m$^{-2}$", unit_zv="g$^{2}\,$m$^{-4}$", cmap="BuPu",
     ),
     'clt': variable(
-        sname="clt", lname="total cloud cover", dims="atm2d", unit="%",
-        unit_zv="%$^{2}$", cmap="Greys",
+        sname="clt", lname="total cloud cover", unit="%", unit_zv="%$^{2}$",
+        cmap="Greys",
     ),
     'sic': variable(
-        sname="sic", lname="sea ice concentration", dims="atm2d", unit="%",
-        unit_zv="%$^{2}$", cmap="Blues_r",
+        sname="sic", lname="sea ice concentration", unit="%", unit_zv="%$^{2}$",
+        cmap="Blues_r",
     ),
     'sst': variable(
         sname="sst", lname="sea surface temperature", unit="$^{\circ}\,$C",
         unit_zv="$^{\circ}\,\mathrm{C}^{2}$", cmap="RdYlBu_r",
     ),
     'ts': variable(
-        sname="ts", lname="surface temperature", dims="atm2d", unit="K",
-        unit_zv="K$^{2}$", cmap="RdYlBu_r",
+        sname="ts", lname="surface temperature", unit="K", unit_zv="K$^{2}$",
+        cmap="RdYlBu_r",
     ),
     'rldscs': variable(
         sname="rldscs", lname="surface downwelling clear sky longwave radiation",
-        dims="flx2d", unit="W$\,$m$^{-2}$", cmap="RdYlBu_r",
+        unit="W$\,$m$^{-2}$", cmap="RdYlBu_r",
     )
 }
 
