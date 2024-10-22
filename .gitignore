@@ -1,2 +1,5 @@
 *.ipynb
 *.nc
+
+__pycache__
+*.egg-info
