@@ -65,7 +65,7 @@ def plot_comp_contourf(
     fig, axes = hffig.init_subfig(
         asprat=(8, 13), nrow=3, ncol=1, sharex=True, proj=projection, **kwargs
         )
-    for key, j in enumerate(list(dset.keys())[:2]):
+    for j, key in enumerate(list(dset.keys())[:2]):
         axes[j, 0], pl1 = hf_contourf(
             axes[j, 0], dset[key][coords[0]], dset[key][coords[1]],
             dset[key][vars[0]], levels=levels[0], cmap=cmap, extend='both',
