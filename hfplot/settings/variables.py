@@ -27,15 +27,13 @@ class variable:
 out_var_3d = {
     'ua': variable(
         sname="ua", lname="Zonal wind", fname="$u$",
-        psd_name="$\mathrm{P}_{\mathrm{uu}}$",
-        unit="$\mathrm{m\,s^{-1}}$", unit_zv="$\mathrm{m^{2}\,s^{-2}}$",
-        cmap="RdYlBu_r",
+        psd_name="$\mathrm{P}_{\mathrm{uu}}$", unit="$\mathrm{m\,s^{-1}}$",
+        unit_zv="$\mathrm{m^{2}\,s^{-2}}$", cmap="RdYlBu_r",
     ),
     'va': variable(
         sname="va", lname="meridional wind", fname="$v$",
-        psd_name="$\mathrm{P}_{\mathrm{vv}}$",
-        unit="$\mathrm{m\,s^{-1}}$", unit_zv="$\mathrm{m^{2}\,s^{-2}}$",
-        cmap="RdYlBu_r",
+        psd_name="$\mathrm{P}_{\mathrm{vv}}$", unit="$\mathrm{m\,s^{-1}}$",
+        unit_zv="$\mathrm{m^{2}\,s^{-2}}$", cmap="RdYlBu_r",
     ),
     'wa': variable(
         sname="wa", lname="vertical wind", fname="$w$",
