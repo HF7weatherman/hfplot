@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import hfplot.figure.figure as hffig
 
-def plt_comp_plot(
+def plot_comp_plot(
         dset: dict, vars: tuple, labels: tuple, limits: tuple, suptitle: str,
         log: tuple=(None, None), type: str='line', **kwargs
         ):

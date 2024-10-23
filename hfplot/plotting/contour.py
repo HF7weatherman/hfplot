@@ -10,7 +10,7 @@ import hfplot.figure.figure as hffig
 # ==============================================================================
 #                        HIGH LEVEL PLOTTING FUNCTIONS
 # ==============================================================================
-def plt_contourf(
+def plot_contourf(
         dset: xr.DataArray, coords: tuple, vars: tuple, levels: tuple,
         cmap: str, limits: tuple, labels: tuple, clabel: str, suptitle: str,
         map: bool=False, **kwargs
@@ -46,7 +46,7 @@ def plt_contourf(
     return fig, axis
     
     
-def plt_comp_contourf(
+def plot_comp_contourf(
         dset: dict, coords: tuple, vars: tuple, levels: tuple, cmap: str,
         del_cmap: str, del_level: list, labels: tuple, clabel:str,
         limits: tuple, suptitle: str, map: bool=False, **kwargs,
