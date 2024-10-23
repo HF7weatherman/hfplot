@@ -3,14 +3,16 @@ requires = ["setuptools", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hfplt"
+name = "hfplot"
 authors = [
     {name = "Henning Franke, MPI-M"},
 ]
 dependencies = [
     "cartopy",
     "cmocean",
+    "h5py",
     "matplotlib",
+    "netcdf4",
     "numpy",
     "pandas",
     "seaborn",
