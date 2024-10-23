@@ -1,11 +1,3 @@
-#===============================================================================
-# PROGRAM: definitions.py
-# AUTHOR: Henning Franke (m300738)
-# CREATION: 10.08.2020
-# SHORT DESCRIPTION: This program contains useful global definitions for 
-#                    plotting and calculations
-#
-#===============================================================================
 import numpy as np
 
 #=========================== PHYSICAL CONSTANTS ================================
@@ -38,6 +30,9 @@ GRAVITY = 9.80665  #[m*s^-2]
 
 #-- Density of water
 ρ_H2O = 999. #kg*m^-3
+
+#-- Seconds per day
+SEC_PER_DAY = 86400.
 
 
 #============================== ICON LEVELS ====================================
