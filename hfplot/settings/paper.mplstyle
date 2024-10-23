@@ -15,7 +15,7 @@ axes.linewidth   : 0.8
 # Line and marker width in pt
 #------------------------------------------------------------------------------
 lines.linewidth       : 1.0
-lines.markersize      : 5
+lines.markersize      : 4
 lines.markeredgewidth : 0
 grid.linewidth        : 0.8
 
@@ -47,7 +47,7 @@ hatch.linewidth : 0.01
 #==============================================================================
 # Color settings
 #------------------------------------------------------------------------------
-axes.prop_cycle : cycler('color', ['red', 'blue', 'black', 'grey'])
+axes.prop_cycle : cycler('color', ['red', 'blue', 'grey', 'black'])
 
 
 #==============================================================================
