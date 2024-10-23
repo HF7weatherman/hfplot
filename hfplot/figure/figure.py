@@ -162,17 +162,17 @@ def adjust_subplot_width(axis, factor=1, **kwargs):
 
 # -- Functions to make plots nice
 # ------------------------------------------------------------------------------
-def plt_vline(axis, **kwargs):
+def plt_vline(axis, x=0.0 , ls=':', color='black', lw=0.8, **kwargs):
     """Plots vertical lines into all subplots."""
     for i in range(0, axis.ravel().shape[0]):
-        axis.ravel()[i].axvline(**kwargs)
+        axis.ravel()[i].axvline(x=x, ls=ls, color=color, lw=lw, **kwargs)
     return axis
 
 
-def plt_hline(axis, **kwargs):
+def plt_hline(axis, y=0.0, ls=':', color='black', lw=0.8, **kwargs):
     """Plots horizontal lines into all subplots."""
     for i in range(0, axis.ravel().shape[0]):
-        axis.ravel()[i].axhline(**kwargs)
+        axis.ravel()[i].axhline(y=y, ls=ls, color=color, lw=lw, **kwargs)
     return axis
 
 
