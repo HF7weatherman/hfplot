@@ -116,18 +116,19 @@ def hf_contourf(axis, X, Y, Z, highlight_level=None, **kwargs):
 
 def hf_contour(
         axis, X, Y, Z, levels, color='black', highlight_level=None, ls=None,
-        clabel=False
+        clabel=False, **kwargs
         ):
     """Creates a contour plot with thicker zero line."""
     lw = mpl.rcParams['lines.linewidth']
     if Z.shape[0] == X.shape[0]: Z = Z.transpose()
     pl0 = axis.contour(
-        X, Y, Z, linewidths=lw, linestyles=ls, colors=color, levels=levels
+        X, Y, Z, linewidths=lw, linestyles=ls, colors=color, levels=levels,
+        **kwargs
         )
     if highlight_level:
         pl1 = axis.contour(
             X, Y, Z, linewidths=lw*1.5, linestyles=ls, colors=color,
-            levels=highlight_level
+            levels=highlight_level, **kwargs
             )
     if clabel:
         plt.clabel(pl0, inline=True, fmt='%1.0f')
