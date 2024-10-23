@@ -17,14 +17,16 @@ def plot_contourf(
         ):
     """ Creates a crossection of one experiment"""
     if map:
-        projection = ccrs.PlateCarree()
+        projection = ccrs.Mollweide()
+        transform = ccrs.PlateCarree()
     else:
         projection = None
+        transform = None
     
     fig, axis = hffig.init_fig(proj=projection, **kwargs)
     axis[0, 0], pl = hf_contourf(
         axis[0, 0], dset[coords[0]], dset[coords[1]], dset[vars[0]],
-        levels=levels[0], cmap=cmap, extend='both', transform=projection,
+        levels=levels[0], cmap=cmap, extend='both', transform=transform,
         )
     fig.colorbar(pl, ax=axis[0, 0], orientation='vertical', label=clabel)
 
@@ -32,7 +34,7 @@ def plot_contourf(
         axis[0, 0], pl1 = hf_contour(
             axis[0, 0], dset[coords[0]], dset[coords[1]], dset[vars[1]],
             levels=levels[1], highlight_level=[0], clabel=True,
-            transform=projection,
+            transform=transform,
             )
     
     if map: axis[0, 0].coastlines()
@@ -40,8 +42,9 @@ def plot_contourf(
     if coords[0] == 'time':
         fig.autofmt_xdate()
         axis[0, 0].xaxis.set_major_formatter(mdates.DateFormatter('%d. %b'))
-    axis = hffig.set_label(axis, labels[0], labels[1])
-    axis = hffig.set_limit(axis, limits[0], limits[1])
+    if not map:
+        axis = hffig.set_label(axis, labels[0], labels[1])
+        axis = hffig.set_limit(axis, limits[0], limits[1])
     
     return fig, axis
     
@@ -53,9 +56,11 @@ def plot_comp_contourf(
         ):
     """Creates a comparison of crossections of two experiments."""
     if map:
-        projection = ccrs.PlateCarree()
+        projection = ccrs.Mollweide()
+        transform = ccrs.PlateCarree()
     else:
         projection = None
+        transform = None
     
     fig, axes = hffig.init_subfig(
         asprat=(8, 13), nrow=3, ncol=1, sharex=True, proj=projection, **kwargs
@@ -64,7 +69,7 @@ def plot_comp_contourf(
         axes[j, 0], pl1 = hf_contourf(
             axes[j, 0], dset[key][coords[0]], dset[key][coords[1]],
             dset[key][vars[0]], levels=levels[0], cmap=cmap, extend='both',
-            transform=projection,
+            transform=transform,
             )
         fig.colorbar(pl1, ax=axes[j, 0], orientation='vertical', label=clabel)
 
@@ -72,14 +77,14 @@ def plot_comp_contourf(
             axes[j, 0], pl2 = hf_contour(
                 axes[j, 0], dset[key][coords[0]], dset[key][coords[1]],
                 dset[key][vars[1]], levels=levels[1], highlight_level=[0],
-                clabel=True, transform=projection,
+                clabel=True, transform=transform,
                 )
         axes[j, 0].set_title(key)
 
     axes[2, 0], pl1 = hf_contourf(
         axes[2, 0], dset['delta'][coords[0]], dset['delta'][coords[1]],
         dset['delta'][vars[0]], highlight_level=None, levels=del_level[0],
-        cmap=del_cmap, extend='both', transform=projection,
+        cmap=del_cmap, extend='both', transform=transform,
         )
     axes[2, 0].set_title(f'{list(dset.keys())[0]} - {list(dset.keys())[1]}')
     fig.colorbar(pl1, ax=axes[2, 0], orientation='vertical', label=clabel)
@@ -87,8 +92,9 @@ def plot_comp_contourf(
     if coords[0] == 'time':
         fig.autofmt_xdate()
         axes[2, 0].xaxis.set_major_formatter(mdates.DateFormatter('%d. %b'))
-    axes = hffig.set_label(axes, labels[0], labels[1])
-    axes = hffig.set_limit(axes, limits[0], limits[1])
+    if not map:
+        axes = hffig.set_label(axes, labels[0], labels[1])
+        axes = hffig.set_limit(axes, limits[0], limits[1])
     fig = hffig.set_title(fig, suptitle, pad=0.5, rect=[0, 0, 1, 0.95])
 
     return fig, axes
