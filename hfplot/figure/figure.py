@@ -3,7 +3,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 
-from hfplot.settings.style import STYLES
+from hfplot.settings import STYLES
 
 
 # -- Functions to create and save figures
@@ -219,10 +219,3 @@ def add_subfig_letters(axis, **kwargs):
     for ax, label in zip(axis.flat, alphabet):
         ax.text(-0.1, 1.05, f"({label})", transform=ax.transAxes, **kwargs)
     return axis
-
-
-def set_title(fig, suptitle, **kwargs):
-    """Sets the title of a figure and aranges the axes nicely."""
-    plt.tight_layout(**kwargs)
-    fig.suptitle(suptitle, weight='bold')
-    return fig
