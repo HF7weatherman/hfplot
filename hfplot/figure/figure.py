@@ -47,6 +47,7 @@ def init_subfig(style=None, asprat=(4, 3), spine=False, offset_x=0,
         squeeze=False, subplot_kw={'projection': proj}, **kwargs
         )
     axes = set_spines(axes, offset_x, offset_y, spine)
+    axes = add_subfig_letters(axes)
     return fig, axes
 
 
@@ -204,6 +205,19 @@ def set_ticks(axis, xticks, yticks):
     if xticks:
         for i in range(0, axis.ravel().shape[0]):
             axis.ravel()[i].set_xticks(xticks)
+    return axis
+
+
+def add_subfig_letters(axis, **kwargs):
+    from string import ascii_lowercase
+    alphabet = list(ascii_lowercase)
+
+    kwargs.setdefault('fontweight', 'bold')
+    kwargs.setdefault('ha', 'left')
+    kwargs.setdefault('va', 'bottom')
+        
+    for ax, label in zip(axis.flat, alphabet):
+        ax.text(-0.1, 1.05, f"({label})", transform=ax.transAxes, **kwargs)
     return axis
 
 
