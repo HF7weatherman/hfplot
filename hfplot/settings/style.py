@@ -16,9 +16,6 @@ STYLES = {
     'paper_large': style(
         impresources.files(hfplot)/"settings/paper.mplstyle", 4.72
         ),
-    'poster': style(
-        impresources.files(hfplot)/"settings/poster.mplstyle", 7.00
-        ),
     'stamp': style(
         impresources.files(hfplot)/"settings/paper.mplstyle", 1.9685
         ),
