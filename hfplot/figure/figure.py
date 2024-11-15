@@ -228,3 +228,25 @@ def set_advanced_legend(fig, refaxis, elements=(None, None), **kwargs):
         handles, labels, frameon=False, bbox_to_anchor=(0.5, 0),
         loc='upper center', **kwargs
         )
+    
+
+def set_advanced_colorbar(
+        fig, axes, refplot, cbar_height_inch=0.2, pad=1.0, **kwargs
+        ):
+    figsize = fig.get_size_inches()
+    cbar_height_fraction = cbar_height_inch/figsize[1]
+    plt.tight_layout(pad=pad, rect=[0, cbar_height_fraction, 1, 1])
+    
+    # get x-coordinates of colorbar
+    x0 = axes.ravel()[0].get_position().x0
+    x1 = axes.ravel()[-1].get_position().x0 + \
+         axes.ravel()[-1].get_position().width
+    width = x1 - x0
+
+    # get y-coordinates of colorbar
+    y0 = 0.15*cbar_height_fraction
+    height = 0.7*cbar_height_fraction
+
+    # create colorbar
+    ax = fig.add_axes([x0, y0, width, height])
+    fig.colorbar(refplot, cax=ax, orientation='horizontal', **kwargs)
