@@ -1,23 +1,25 @@
 #==============================================================================
 # Font size in pt
 #------------------------------------------------------------------------------
-font.size        : 7
-axes.titlesize   : 7
-axes.labelsize   : 7
-xtick.labelsize  : 7
-ytick.labelsize  : 7
-legend.fontsize  : 7
-axes.titleweight : bold
-axes.linewidth   : 0.8
+font.size         : 7
+xtick.labelsize   : 7
+ytick.labelsize   : 7
+legend.fontsize   : 7
+axes.labelsize    : 7
+axes.titlesize    : 7
+axes.titleweight  : bold
+figure.titlesize  : 7
+figure.titleweight: bold
 
 
 #==============================================================================
 # Line and marker width in pt
 #------------------------------------------------------------------------------
-lines.linewidth       : 1.0
-lines.markersize      : 4
-lines.markeredgewidth : 0
-grid.linewidth        : 0.8
+lines.markersize     : 4
+lines.markeredgewidth: 0
+lines.linewidth      : 1.0
+grid.linewidth       : 0.8
+axes.linewidth       : 0.8
 
 
 #==============================================================================
