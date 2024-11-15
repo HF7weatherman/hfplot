@@ -219,3 +219,12 @@ def add_subfig_letters(axis, **kwargs):
     for ax, label in zip(axis.flat, alphabet):
         ax.text(-0.1, 1.05, f"({label})", transform=ax.transAxes, **kwargs)
     return axis
+
+
+def set_advanced_legend(fig, refaxis, elements=(None, None), **kwargs):
+    if not (elements[0] and elements[1]):
+        handles, labels = refaxis.get_legend_handles_labels()
+    fig.legend(
+        handles, labels, frameon=False, bbox_to_anchor=(0.5, 0),
+        loc='upper center', **kwargs
+        )
