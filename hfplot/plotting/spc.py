@@ -2,11 +2,13 @@
 import xarray as xr
 import numpy as np
 from matplotlib.axes import Axes
-import matplotlib.pyplot as plt
 import hfplot.figure.figure as hffig
 import cmocean as cmo
 from hfplot.plotting import plot_comp_plot, plot_contourf
-from hfplot.settings.physical_constants import R_EARTH, SEC_PER_DAY
+
+R_EARTH = 6371220.   #[m]; Earth radius
+GRAVITY = 9.80665    #[m*s^-2]; Gravity at 45 deg lat used by the WMO
+SEC_PER_DAY = 86400. #[s]; Seconds per day
 
 
 # ==============================================================================
