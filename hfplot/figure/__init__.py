@@ -1,1 +1,1 @@
-from hfplot.figure.figure import init_fig, init_subfig
+from hfplot.figure.figure import init_fig, init_subfig, save_plot
