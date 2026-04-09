@@ -217,7 +217,7 @@ def add_subfig_letters(axis, **kwargs):
     kwargs.setdefault('va', 'bottom')
         
     for ax, label in zip(axis.flat, alphabet):
-        ax.text(-0.1, 1.05, f"({label})", transform=ax.transAxes, **kwargs)
+        ax.text(0., 1.02, f"({label})", transform=ax.transAxes, **kwargs)
     return axis
 
 
