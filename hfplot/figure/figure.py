@@ -9,12 +9,12 @@ from hfplot.settings import STYLES
 # -- Functions to create and save figures
 # ------------------------------------------------------------------------------
 def init_fig(
-        style=None, asprat=(4, 3), spine=False, offset_x=0, offset_y=0,
+        style=(None, None), asprat=(4, 3), spine=False, offset_x=0, offset_y=0,
         proj=None
         ):
     """Initializes a single figure."""
     if style:
-        style = STYLES[style]
+        style = STYLES[style[0]][style[1]]
         figsize = (style.basewidth, style.basewidth * (asprat[1]/asprat[0]))
         plt.style.use(style.mplstyle)
     else:
@@ -30,12 +30,12 @@ def init_fig(
     return fig, axis
 
 
-def init_subfig(style=None, asprat=(4, 3), spine=False, offset_x=0,
+def init_subfig(style=(None, None), asprat=(4, 3), spine=False, offset_x=0,
                 offset_y=0, nrow=1, ncol=2, sharey=False, sharex=False,
                 proj=None, **kwargs):
     """Initializes a figure with multiple subplots."""
     if style:
-        style = STYLES[style]
+        style = STYLES[style[0]][style[1]]
         figsize = (style.basewidth, style.basewidth * (asprat[1]/asprat[0]))
         plt.style.use(style.mplstyle)
     else:
